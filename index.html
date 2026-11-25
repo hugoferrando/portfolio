@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugo Ferrando · Sites</title>
+<meta name="description" content="Les sites et outils de Hugo Ferrando, étudiant en pharmacie à Montpellier : Officinews, bilan prévention, ETP, jeux et plus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230A9A58' d='M8 1h8v7h7v8h-7v7H8v-7H1V8h7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a pharmacist's own shelf: calm, precise, a little playful
+   IDEA the officine shelf: every site is a medicine box with its own packaging
+   PICTURE the shelves themselves, boxes in their real colours standing on lit boards
+   COLOUR white ground, ink #10231C, pharmacy green #0A9A58; each box keeps its site's palette
+   TYPE Barlow Semi Condensed (packaging lettering) + Barlow
+   LAYOUT name across the top, then three shelves full width; one box per row on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1412);--ink:light-dark(#10231c,#e8f0ec);--mute:light-dark(#566a62,#93a69e);--green:#0a9a58;--rule:light-dark(#e1e9e5,#22302b);--board:light-dark(#eef2f0,#1b2622);--edge:light-dark(#cdd6d2,#2c3a35);--cast:light-dark(rgba(16,35,28,.10),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.who{display:flex;align-items:center;gap:18px}
+.cross{width:56px;height:56px;flex:none}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Barlow Semi Condensed",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--mute);font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:15px}
+.meta a{text-decoration:none;border-bottom:1px solid var(--edge)}
+.meta a:hover{color:var(--green);border-color:var(--green)}
+.shelf{margin-top:clamp(36px,5vw,56px)}
+.pair{display:grid;gap:0 40px}
+@media(min-width:1100px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font:700 20px/1.1 "Barlow Semi Condensed",sans-serif}
+.tag::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--green)}
+.tag small{font:500 15px Barlow,sans-serif;color:var(--mute)}
+.row{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:28px 32px;align-items:end;padding:0 14px 26px}
+.row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(var(--board),color-mix(in srgb,var(--board) 80%,var(--edge)));border-top:1px solid var(--edge);border-radius:2px;box-shadow:0 14px 18px -10px var(--cast)}
+.box{--d:color-mix(in srgb,var(--b) 70%,#000);position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--i);background:var(--p);border-radius:3px;box-shadow:7px 7px 0 var(--d),0 0 0 1px color-mix(in srgb,var(--b) 25%,transparent);margin:0 7px 7px 0;transition:transform .25s ease,box-shadow .25s ease;min-height:300px}
+.box:hover,.box:focus-visible{transform:translateY(-6px);box-shadow:7px 13px 0 var(--d),0 0 0 1px color-mix(in srgb,var(--b) 25%,transparent)}
+.box:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.lid{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 14px;background:var(--b);color:var(--bi);border-radius:3px 3px 0 0}
+.name{font:800 27px/1.02 "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em}
+.name.serif{font:600 30px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:0}
+.name mark{background:var(--hl,#ffe14d);color:#15181b;padding:0 .12em;border-radius:1px}
+.badge{flex:none;display:grid;place-items:center;min-width:52px;height:52px;padding:0 6px;border-radius:50%;border:2px solid currentColor;font:700 13px/1.05 "Barlow Semi Condensed",sans-serif;text-align:center;white-space:nowrap}
+.face{display:flex;flex-direction:column;gap:10px;padding:12px 16px 14px;flex:1}
+.dci{margin:0;font:600 15px/1.3 "Barlow Semi Condensed",sans-serif;color:var(--im)}
+dl{margin:0;display:grid;gap:6px;font-size:15px;line-height:1.42}
+dt{font-weight:600;font-size:13px;color:var(--im)}
+dd{margin:0 0 4px}
+.foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--i) 25%,transparent)}
+.forme{font-size:13px;color:var(--im);flex:1}
+.dm{width:26px;height:26px;flex:none;color:var(--i);opacity:.75}
+.open{font:700 15px "Barlow Semi Condensed",sans-serif;color:var(--b2,var(--b));white-space:nowrap}
+footer.band{margin-top:clamp(24px,4vw,48px);border-top:1px solid var(--rule);color:var(--mute);font-size:15px;padding-block:28px 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{text-decoration:none;border-bottom:1px solid var(--edge)}
+@media(max-width:600px){.cross{width:44px;height:44px}.row{gap:26px;padding-inline:6px}.box{min-height:0}}
+@media(prefers-reduced-motion:reduce){.box{transition:none}.box:hover,.box:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div class="who">
+      <svg class="cross" viewBox="0 0 56 56" aria-hidden="true">
+        <path d="M20 3h16v17h17v16H36v17H20V36H3V20h17z" fill="#087a46" transform="translate(2 2)"/>
+        <path d="M20 3h16v17h17v16H36v17H20V36H3V20h17z" fill="#0a9a58"/>
+        <path d="M20 3h16v3H23v17H6v-3h14z" fill="#3fc184"/>
+      </svg>
+      <div>
+        <h1>Hugo Ferrando</h1>
+        <p class="lede">Les sites et outils que j'ai construits, rangés comme au rayon.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>Étudiant en 6<sup>e</sup> année de pharmacie, Montpellier</span>
+      <a href="https://github.com/hugoferrando">github.com/hugoferrando</a>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap" id="shelves"></div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Tous les sites sont hébergés sur GitHub Pages et s'ouvrent dans un nouvel onglet.</span>
+    <a href="https://github.com/hugoferrando">Voir le code sur GitHub</a>
+  </div>
+</footer>
+
+<script>
+{
+const base = "https://hugoferrando.github.io/";
+const shelves = [
+  { title: "Au comptoir", note: "pour l'officine", items: [
+    { repo: "Officinews", name: "Officinews", badge: "3×/jour",
+      dci: "Veille pharmaceutique",
+      ind: "Les actus ANSM, HAS, Moniteur des pharmacies, Quotidien du pharmacien et FSPF, triées pour le comptoir.",
+      use: "Mise à jour automatique trois fois par jour, avec ruptures et campagnes de vaccination.",
+      forme: "Appli installable",
+      c: { b: "#0a9a58", bi: "#fff", p: "#f3f7f5", i: "#10231c", im: "#5b6d66", b2: "#087a46" } },
+    { repo: "bilanprevention", name: "Bilan prévention", badge: "18–75<br>ans",
+      dci: "Mon Bilan Prévention au comptoir",
+      ind: "Guide d'entretien à partir des auto-questionnaires officiels : 18–25, 45–50, 60–65 et 70–75 ans.",
+      use: "Repérage en direct (IMC, GAD-2, PHQ-2), repères vaccinaux et synthèse copiable pour le PPP.",
+      forme: "Page unique",
+      c: { b: "#1d4fa3", bi: "#fff", p: "#f6f8fc", i: "#14213a", im: "#5a6680", b2: "#1d4fa3" } }
+  ]},
+  { title: "Éducation en santé", note: "ateliers et programmes", items: [
+    { repo: "etp-dt2", name: "Mieux vivre avec mon diabète", badge: "DT2",
+      dci: "Programme d'ETP · Clermont-l'Hérault",
+      ind: "Programme d'éducation thérapeutique pour les patients diabétiques de type 2 du territoire.",
+      use: "Monté dans le cadre de la CPTS Centre Hérault.",
+      forme: "Page web",
+      c: { b: "#005a8e", bi: "#fff", p: "#f2f8fc", i: "#2c3e50", im: "#5a6a7a", b2: "#e07b2a" } },
+    { repo: "ptc", name: "Atelier PTC", badge: "Lycée",
+      dci: "Service sanitaire",
+      ind: "Atelier de prévention sur les cannabinoïdes de synthèse (PTC, Spice, K2) pour les lycéens.",
+      use: "S'adapte tout seul : version téléphone ou version ordinateur.",
+      forme: "Atelier interactif",
+      c: { b: "#6c3fcf", bi: "#fff", p: "#f7f5ff", i: "#241a3d", im: "#665c80", b2: "#6c3fcf" } }
+  ]},
+  { title: "Projets perso", note: "à côté des études", items: [
+    { repo: "caviarde", name: "Cavi<mark>ardé</mark>", badge: "∞",
+      dci: "Jeu de mots façon Pédantix",
+      ind: "Retrouver le titre d'un vrai article Wikipédia caché, mot par mot.",
+      use: "Rejouable à l'infini, sans attendre le lendemain.",
+      forme: "Appli installable",
+      c: { b: "#1b1f23", bi: "#fff", p: "#eef1f0", i: "#15181b", im: "#5d6670", b2: "#2343b0" } },
+    { repo: "gym", name: "Salle", badge: "Séances",
+      dci: "Carnet de musculation",
+      ind: "Programme des séances, séries et charges, minuteur de repos.",
+      use: "Historique et progression enregistrés au fil des entraînements.",
+      forme: "Appli installable",
+      c: { b: "#0a84ff", bi: "#fff", p: "#14141c", i: "#ffffff", im: "rgba(255,255,255,.62)", b2: "#4da3ff" } },
+    { repo: "rome", name: "Rome", serif: true, badge: "4 jours",
+      dci: "Carnet de voyage · 8–11 septembre",
+      ind: "L'itinéraire du séjour jour par jour, à cocher au fil des visites.",
+      use: "Pensé pour le téléphone, dans la poche pendant la balade.",
+      forme: "Page unique",
+      c: { b: "#3c4a52", bi: "#f1efe9", p: "#f7f5f0", i: "#191817", im: "#5c5852", b2: "#8a6a2f" } }
+  ]}
+];
+
+// small decorative Data Matrix, seeded by the repo name like a real box's code
+function dm(seed) {
+  let s = 7;
+  for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) % 2147483647;
+  const n = 12; let r = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    let on;
+    if (x === 0 || y === n - 1) on = true;
+    else if (y === 0) on = x % 2 === 0;
+    else if (x === n - 1) on = y % 2 === 1;
+    else { s = s * 16807 % 2147483647; on = s % 100 < 48; }
+    if (on) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  return `<svg class="dm" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">${r}</svg>`;
+}
+
+const box = it => {
+  const c = it.c;
+  const st = `--b:${c.b};--bi:${c.bi};--p:${c.p};--i:${c.i};--im:${c.im};--b2:${c.b2}`;
+  return `<a class="box" href="${base}${it.repo}/" target="_blank" rel="noopener" style="${st}">
+    <div class="lid"><span class="name${it.serif ? " serif" : ""}">${it.name}</span><span class="badge">${it.badge}</span></div>
+    <div class="face">
+      <p class="dci">${it.dci}</p>
+      <dl><dt>Indication</dt><dd>${it.ind}</dd><dt>Mode d'emploi</dt><dd>${it.use}</dd></dl>
+      <div class="foot"><span class="forme">${it.forme}</span>${dm(it.repo)}<span class="open">Ouvrir ↗</span></div>
+    </div>
+  </a>`;
+};
+
+const shelf = sh =>
+  `<section class="shelf"><h2 class="tag">${sh.title} <small>${sh.note}</small></h2>
+   <div class="row">${sh.items.map(box).join("")}</div></section>`;
+document.getElementById("shelves").innerHTML =
+  `<div class="pair">${shelves.slice(0, 2).map(shelf).join("")}</div>` + shelves.slice(2).map(shelf).join("");
+}
+</script>
+</body>
+</html>

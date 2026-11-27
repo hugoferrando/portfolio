@@ -1,6 +1,6 @@
 # Portfolio
 
-Page d'accueil qui regroupe tous mes sites hébergés sur GitHub Pages : Officinews, Bilan prévention, ETP diabète de type 2, Atelier PTC, Caviardé, Salle et Rome.
+Page d'accueil qui regroupe tous mes sites hébergés sur GitHub Pages : Officinews, Bilan prévention, ETP diabète de type 2, Atelier PTC, La Récré, Salle et Rome.
 
 En ligne : https://hugoferrando.github.io/portfolio/
 
